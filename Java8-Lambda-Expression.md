@@ -19,3 +19,27 @@
 * **Java8의 함수형 인터페이스** 
     * 단 하나의 Method만이 선언된 인터페이스  
     * 함수형 인터페이스의 경우 람다식 표현이 가능하도록 제공함
+```java
+//함수형 인터페이스 O
+public interface Functional1 {
+  boolean accept();
+}
+
+//함수형 인터페이스 O
+public interface Functional2 {
+  boolean accept();
+  default boolean reject() { return !accept(); }
+}
+
+//함수형 인터페이스 O
+@FunctionalInterface
+public interface Functional3 {
+  boolean accept();
+}
+
+//함수형 인터페이스 X
+public interface NotFunctional {
+  boolean accept();
+  boolean reject();
+}
+```
