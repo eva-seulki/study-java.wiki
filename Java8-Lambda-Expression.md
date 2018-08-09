@@ -2,9 +2,9 @@
 ### Functional Programming의 조건  
 ***
 * **Pure Function(순수 함수)**  
-    * Side-effect가 없는 함수.  
-    * 실행이 외부의 상태를 변경시키지 않는 함수.  
-    * Multi_Thread, 병렬처리 가능.  
+    * Side-effect가 없는 함수  
+    * 실행이 외부의 상태를 변경시키지 않는 함수  
+    * Multi_Thread, 병렬처리 가능  
 * **Annonymous Function(익명 함수)**  
     * 람다 대수를 이론적 근거로 프로그래밍 언어에서 '람다식'으로 표현  
 * **Higher-order Function(고계 함수)**  
