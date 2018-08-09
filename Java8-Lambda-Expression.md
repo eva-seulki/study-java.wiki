@@ -69,16 +69,52 @@ public interface NotFunctional {
    else {return 11;}
 }
 
-(int x) -> x+1
-(int x) -> {return x+1;}
-(x) -> x+1
-(String x) -> s.length()
-(Thread t) -> {t.start();}
-s -> s.length()
-t -> {t.start();}
-(int x, int y) -> x+y
-(x,y) -> x+y
-(final int x) -> x+1
-(x, final y) -> x+y
-(x, int y) -> x+y
+(int x) -> x+1             // Single declared-type parameter
+(int x) -> {return x+1;}   // Single declared-type parameter
+(x) -> x+1                 // Single inferred-type parameter
+x -> x+1                   // Parens optional for single inferred-type case
+(String x) -> s.length()   // Single declared-type parameter
+(Thread t) -> {t.start();} // Single declared-type parameter
+s -> s.length()            // Single inferred-type parameter
+t -> {t.start();}          // Single inferred-type parameter
+(int x, int y) -> x+y      // Multiple declared-type parameters
+(x,y) -> x+y               // Multiple inferred-type parameters
+(final int x) -> x+1       // Modified declared-type parameter
+
+(x, final y) -> x+y        // Illegal: can't modify inferred-type parameters
+(x, int y) -> x+y          // Illegal: can't mix inferred and declared types
 ```
+### Lambda Expression의 활용  
+* **Parameterized Behaviors (파라미터에 행위 전달)**  
+Method에 사용할 데이터 혹은 변수와 행위를 같이 전달케 하여 Method의 행위 부분도 분리할 수 있다. 이를 통해,  
+* runtime에 행위를 전달 받아서 제어 흐름 수행 (cf. 전략패턴)  
+* Method 단위의 추상화가 가능  
+* Higher-Order Function  
+```java
+public class Collections {
+  ...
+  public static <T> T max(Collection<? extends T> coll, Comparator<? super T> comp) 
+  { ...
+  } ...
+}
+
+public class Fruit {
+  public String name;
+}
+
+//AS-IS
+Collections.max(fruits, new Comparator<Fruit> {
+  @Override
+  public int compare(Fruit o1, Fruit o2) {
+      return o1.name.compareTo(o2, name);
+  }
+});
+
+//TO-BE
+Collections.max(fruits, (o1, o2) -> o1.name.compareTo(o2, name);
+```
+스프링 프레임워크에서 익명 클래스를 이용한 행위 파라미터를 적극적으로 활용해 '템플릿 콜백 패턴' 디자인패턴으로 이미 유용하게 사용되던 기법이었고, 람다식으로 간결하게 사용할 수 있게 된 것임.  
+
+* **Immutable Free Variables (불변 변수 사용)** 
+ 
+ 
