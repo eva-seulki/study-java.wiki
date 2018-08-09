@@ -87,9 +87,9 @@ t -> {t.start();}          // Single inferred-type parameter
 ### Lambda Expression의 활용  
 * **Parameterized Behaviors (파라미터에 행위 전달)**  
 Method에 사용할 데이터 혹은 변수와 행위를 같이 전달케 하여 Method의 행위 부분도 분리할 수 있다. 이를 통해,  
-* runtime에 행위를 전달 받아서 제어 흐름 수행 (cf. 전략패턴)  
-* Method 단위의 추상화가 가능  
-* Higher-Order Function  
+    * runtime에 행위를 전달 받아서 제어 흐름 수행 (cf. 전략패턴)  
+    * Method 단위의 추상화가 가능  
+    * Higher-Order Function  
 ```java
 public class Collections {
   ...
