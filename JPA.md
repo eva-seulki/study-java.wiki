@@ -57,4 +57,13 @@ _완성 후 필드를 추가 저장해달라는 요구사항 추가 시_
 persist() 메소드
 ```
 jpa.persist(DomainObject); // 저장
+```  
+  * JPA가 객체와 매핑정보를 보고 적절한 INSERT SQL 생성  
+  * DB에 전달  
+ 
+### 조회기능  
+find() 메소드  
 ```
+String memberId = "myId";
+Member member = jpa.find(Member.class, memberId); // Member Class가 Domain Object
+```  
