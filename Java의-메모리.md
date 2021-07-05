@@ -43,3 +43,12 @@
 - 즉, new 명령으로 만드는 메모리는 모조리 힙 영역에 보관.
 
 - 이 메모리는 가비지 컬렉터가 회수하기 전까지 유지된다. 
+
+
+
+------------------------- 
+
+### String
+- String은 생성 방식에 따라 각각 다른 메모리를 사용하게 될 수 있음
+- String Object = new String("hi"); -> Heap 영역에 생성
+- String literal = "hi"; -> Java 7 이전 : string constant pool(Perm), Java 7 이후 : Heap 영역
