@@ -1,4 +1,4 @@
-0. JVM은 OS로부터 메모리를 할당받는다.
+### JVM은 OS로부터 메모리를 할당받는다.
 
 - JVM은 할당받은 메모리를 영역지어서 관리한다.
 
@@ -10,7 +10,7 @@
 
  
 
-1. Class Area or Method Area or Static Area
+### Class Area or Method Area or Static Area
 
 - 모두 같은 영역을 칭함.
 
@@ -22,7 +22,7 @@
 
  
 
-2. Stack Area
+### Stack Area
 
 - 지역변수, 인자값, 리턴값이 저장이 되는 영역, 즉 메소드 안에서 사용되어지는 값들이 저장  ★ 
 
@@ -34,7 +34,7 @@
 
  
 
-3. Heap Area
+### Heap Area
 
 - 인스턴스 생성 : 클래스명 변수명 = new 클래스명();
 
